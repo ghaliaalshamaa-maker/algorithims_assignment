@@ -18,6 +18,10 @@ public class Main {
     }
     //للطلب التاني
     public static void shortestPath(int center,int current,int count, double currentDistance, int[] cities, boolean[] visited, int[] path, int[] bestPath, double[] minDistance, int[] xcities, int[] ycities, int[] xcenters, int[] ycenters){
+        // Branch and Bound مشان قلل التعقيد)(اذا المسافة يلي وصلتلا اكبر من اصغر مسافة عندي مافي داعي كمل)
+        if (currentDistance >= minDistance[0]) {
+            return;
+        }
         if(count==cities.length) {
             double total = currentDistance + space(xcities[cities[current]], xcenters[center], ycities[cities[current]], ycenters[center]);
             if (total < minDistance[0]) {
@@ -119,8 +123,8 @@ public class Main {
             int center=best[i];
             double d= Main.space(xcities[i], xcenters[center],ycities[i],ycenters[center]);
             System.out.println( "City " + (i+1)  + " -> Center " +(center + 1 )+ " | Distance = " + d);
-
         }
+        //هي المصفوفة مشان حدد كل قرية لانو مركز تابعة (بتساعدني للطلب يلي بعدو)
         int[] assignedCenter = new int[nCities];
         System.out.println("Best assignment according to divide and conquer:");
         for (int i = 0; i < nCities; i++) {
