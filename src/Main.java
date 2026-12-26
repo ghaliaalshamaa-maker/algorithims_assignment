@@ -123,7 +123,6 @@ public class Main {
             int center=best[i];
             double d= Main.space(xcities[i], xcenters[center],ycities[i],ycenters[center]);
             System.out.println( "City " + (i+1)  + " -> Center " +(center + 1 )+ " | Distance = " + d);
-
         }
         //هي المصفوفة مشان حدد كل قرية لانو مركز تابعة (بتساعدني للطلب يلي بعدو)
         int[] assignedCenter = new int[nCities];
