@@ -122,7 +122,6 @@ public class Main {
         int n = distroyed.length;
         //تمثل أعلى Score ممكن تحقيقه باستخدام أول i مدينة  مع توفر سعة مقدارها r.
         int[][] dp = new int[n + 1][remaining + 1];
-
         for (int i = 1; i <= n; i++) {
             int city = i - 1;
             int priority = importanceLevel[city] * beneficiaries[city];
@@ -134,10 +133,7 @@ public class Main {
                     //إذا التوزيع الجديد أفضل من النتيجة المخزنة، منحدث الجدول
                     if (score > dp[i][r]) {
                         dp[i][r] = score;
-                    }
-                }
-            }
-        }
+                    }}}}
         int[] Distributions = new int[n];
         int r = remaining;
 //إذا التوزيع الجديد أفضل من النتيجة المخزنة، منحدث الجدول
@@ -158,7 +154,7 @@ public class Main {
     }
     public static void redistributeResources(String resourceName, int[] demand,int[] stock, int[] xcenters, int[] ycenters) {
         int nCenters = stock.length;
-        System.out.println("\n--- Redistribution of " + resourceName + " ---");
+        System.out.println("Redistribution of " + resourceName + " ---");
         // المرور على المراكز التي لديها عجز
         for (int receiver = 0; receiver < nCenters; receiver++) {
             int deficit = demand[receiver] - stock[receiver];
@@ -178,7 +174,7 @@ public class Main {
                     }
                     int surplus = stock[donor] - demand[donor];
                     if (surplus > 0) {
-                        double distance = Math.sqrt(Math.pow(xcenters[receiver] - xcenters[donor], 2) + Math.pow(ycenters[receiver] - ycenters[donor], 2));
+                        double distance = space(xcenters[receiver] ,xcenters[donor] ,ycenters[receiver] , ycenters[donor]);
                         if (distance < minDistance) {
                             minDistance = distance;
                             nearestCenter = donor;
@@ -209,7 +205,7 @@ public class Main {
             }
         }
         // طباعة المخزون النهائي
-        System.out.println("\nFinal " + resourceName + " Stock:");
+        System.out.println("Final " + resourceName + " Stock:");
         for (int i = 0; i < nCenters; i++) {
             System.out.println("Center " + (i + 1) + " = " + stock[i]);
         }
