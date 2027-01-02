@@ -301,12 +301,15 @@ public class Main { // توابع اول مسالة
     }
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        int choice = input.nextInt();
+        int choice;
+
+
         do{
-        System.out.println("Choose a problem:");
-        System.out.println("1. First Problem");
-        System.out.println("2. Second Problem");
-        System.out.println("0. Exit");
+            System.out.println("Choose a problem:");
+            System.out.println("1. First Problem");
+            System.out.println("2. Second Problem");
+            System.out.println("0. Exit");
+            choice = input.nextInt();
         switch (choice) {
             case 1:{
                 System.out.print("Enter number of cities and villages: ");
